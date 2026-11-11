@@ -40,7 +40,7 @@ services:
 
 databases:
   - name: wmcphail-db
-    plan: free            # free Postgres expires after 90 days on Render; upgrade to "basic-256mb" to keep it
+    plan: basic-256mb     # paid (~$6/mo): doesn't expire and has backups. Free Render Postgres is deleted ~30 days + 14-day grace after creation.
     region: ohio
     databaseName: wmcphail
     user: wmcphail
