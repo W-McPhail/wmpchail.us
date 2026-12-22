@@ -23,7 +23,7 @@ export default function Home() {
           <h1 className="display text-[2.75rem] text-ink-50 sm:text-6xl lg:text-[4.25rem]">I put AI to work inside real businesses.</h1>
           <p className="mt-7 max-w-[56ch] text-lg leading-relaxed text-ink-200 sm:text-xl sm:leading-relaxed">
             I’m Willow McPhail, an AI engineer and builder in New York. I work directly with the people who’ll use the
-            software, then design it, ship it and keep it running.
+            software, then design it, ship it, and keep it running.
           </p>
           <p className="mt-4 max-w-[56ch] text-pretty text-lg leading-relaxed text-ink-300">
             I’m looking for AI engineering and forward deployed engineering roles.
