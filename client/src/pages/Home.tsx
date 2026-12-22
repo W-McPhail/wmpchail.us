@@ -81,6 +81,11 @@ export default function Home() {
             <p className="mt-4 leading-relaxed text-ink-200">
               Clients review what was found before a reminder goes on their schedule. Failed reads are retried.
             </p>
+            <p className="mt-4 leading-relaxed text-ink-200">
+              I rebuilt the reader as an open-source project,{" "}
+              <a href={elmops.readerRepo} target="_blank" rel="noreferrer" className="link">cite-or-drop</a>. It goes
+              further: code looks for each quote in the document and drops the fact if it isn’t there.
+            </p>
 
             <h3 className="mt-10 text-2xl font-semibold tracking-tight text-ink-50">The day every document failed</h3>
             <p className="mt-4 leading-relaxed text-ink-200">

@@ -17,6 +17,7 @@ export const resumes = {
 export const elmops = {
   demo: "https://demo.elmops.com",
   customer: "https://belashomemaintenance.com",
+  readerRepo: "https://github.com/W-McPhail/cite-or-drop",
   facts: [
     { value: "30", label: "bookings handled" },
     { value: "5", label: "clients served" },
