@@ -91,8 +91,8 @@ export const skills = [
 
 export const research = [
   {
-    head: "185 of 190 were false positives",
-    body: "Nearly every statistically significant relationship I found was spurious. I added validation checks to screen them out.",
+    head: "185 of 190 pairs looked significant",
+    body: "I tested 190 crypto pairs for cointegration and nearly all passed at p < 0.05. That was too good to be true, so I added validation checks to screen out spurious results.",
   },
   {
     head: "Sharpe 1.6 in sample, −0.14 on unseen data",
