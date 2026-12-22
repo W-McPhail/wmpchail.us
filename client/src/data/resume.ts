@@ -71,7 +71,7 @@ export const roles = [
     body: "Independent research in Python, alongside my engineering work.",
   },
   {
-    role: "B.S. Computer Science",
+    role: "B.A. Computer Science",
     org: "Hunter College (CUNY)",
     period: "2019 – 2024",
     body: "GPA 3.5/4.0",
