@@ -1,83 +1,73 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 @import "katex/dist/katex.min.css";
-@import "highlight.js/styles/github-dark.css";
+@import "highlight.js/styles/github.css";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
+/* Cool paper, ink text, one cobalt accent. Yellow marks quoted source text, as in ElmOps.
+   The ink scale runs light to dark as numbers fall: 950 is white, 900 the page, 50 the strongest text. */
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque", "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --color-ink-950: #07080b;
-  --color-ink-900: #0a0b0f;
-  --color-ink-850: #0f1117;
-  --color-ink-800: #14171f;
-  --color-ink-700: #1c2029;
-  --color-ink-600: #2a2f3b;
-  --color-ink-500: #3b4150;
-  --color-ink-400: #6b7280;
-  --color-ink-300: #9ca3af;
-  --color-ink-200: #d1d5db;
-  --color-ink-100: #e5e7eb;
-  --color-ink-50: #f3f4f6;
+  --color-ink-950: #ffffff;
+  --color-ink-900: #f3f6f8;
+  --color-ink-850: #ffffff;
+  --color-ink-800: #e6ecf0;
+  --color-ink-700: #d0d9e0;
+  --color-ink-600: #aebbc7;
+  --color-ink-500: #5f6d7d;
+  --color-ink-400: #546272;
+  --color-ink-300: #405062;
+  --color-ink-200: #2b3847;
+  --color-ink-100: #1b2632;
+  --color-ink-50: #0e1721;
 
-  --color-accent-300: #6ee7b7;
-  --color-accent-400: #34d399;
-  --color-accent-500: #10b981;
-  --color-accent-600: #059669;
+  --color-accent-300: #17359c;
+  --color-accent-400: #1f45c9;
+  --color-accent-500: #1f45c9;
+  --color-accent-600: #17359c;
 
-  --color-danger-400: #f87171;
+  --color-mark-300: #ffe27a;
+  --color-ok-400: #14734a;
+  --color-danger-400: #b3261e;
 
-  --animate-fade-up: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
-  --animate-draw: draw 2.4s cubic-bezier(0.65, 0, 0.35, 1) forwards;
-
+  --animate-fade-up: fade-up 0.3s ease-out both;
   @keyframes fade-up {
-    from { opacity: 0; transform: translateY(14px); }
+    from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  @keyframes draw {
-    from { stroke-dashoffset: 1; }
-    to { stroke-dashoffset: 0; }
-  }
 }
 
-html { scroll-behavior: smooth; }
+html { color-scheme: light; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
 
-body {
-  @apply bg-ink-900 text-ink-200 font-sans antialiased;
-  background-image:
-    radial-gradient(1200px 600px at 80% -10%, rgba(16, 185, 129, 0.08), transparent 60%),
-    radial-gradient(800px 400px at 0% 100%, rgba(16, 185, 129, 0.05), transparent 60%);
-  background-attachment: fixed;
-}
+body { @apply bg-ink-900 text-ink-200 font-sans antialiased; }
+button { cursor: pointer; }
+h1, h2, h3 { text-wrap: balance; }
+::selection { background: var(--color-mark-300); color: var(--color-ink-50); }
 
-::selection { background: rgba(52, 211, 153, 0.35); }
+.display { @apply font-display font-bold; line-height: 1.04; letter-spacing: -0.03em; }
+@utility focus-ring { @apply focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500; }
+.link { @apply focus-ring rounded-sm font-medium text-accent-400 underline decoration-1 underline-offset-4 hover:decoration-2; }
 
-.grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 30%, transparent 100%);
-}
+.card { @apply rounded-xl border border-ink-700 bg-ink-850; }
+.card-hover { @apply transition-colors hover:border-accent-500; }
 
-.card {
-  @apply rounded-2xl border border-ink-700/80 bg-ink-850/70 backdrop-blur-sm;
-  box-shadow: 0 1px 0 rgba(255,255,255,0.03) inset, 0 20px 40px -30px rgba(0,0,0,0.8);
-}
-.card-hover { @apply transition-all duration-300 hover:border-accent-500/40 hover:-translate-y-0.5; }
+.btn-primary { @apply focus-ring inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 font-medium transition-colors disabled:opacity-60 disabled:cursor-not-allowed bg-accent-500 text-ink-950 hover:bg-accent-600; }
+.btn-ghost { @apply focus-ring inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 font-medium transition-colors disabled:opacity-60 disabled:cursor-not-allowed border border-ink-600 text-ink-100 hover:border-ink-400 hover:bg-ink-800; }
+.btn-onaccent { @apply inline-flex items-center justify-center rounded-lg px-5 py-3 font-medium transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-950; }
 
-.btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400/60 disabled:opacity-60 disabled:cursor-not-allowed bg-accent-500 text-ink-950 hover:bg-accent-400 shadow-[0_0_0_1px_rgba(16,185,129,0.4),0_10px_30px_-10px_rgba(16,185,129,0.6)]; }
-.btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400/60 disabled:opacity-60 disabled:cursor-not-allowed border border-ink-600 text-ink-100 hover:border-ink-400 hover:bg-ink-800; }
+.trace-label { @apply text-sm font-medium text-ink-400; }
 
 .input { @apply w-full rounded-lg border border-ink-600 bg-ink-900/80 px-3.5 py-2.5 text-sm text-ink-100 placeholder:text-ink-500 outline-none transition focus:border-accent-500/70 focus:ring-2 focus:ring-accent-500/20; }
 .label { @apply mb-1.5 block text-xs font-medium uppercase tracking-wider text-ink-400; }
 
-.eyebrow { @apply font-mono text-xs uppercase tracking-[0.2em] text-accent-400; }
+.eyebrow { @apply text-sm font-medium text-accent-400; }
 
 .prose-wm {
-  @apply prose prose-invert max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-accent-400 prose-a:no-underline hover:prose-a:underline prose-code:font-mono prose-code:text-accent-300 prose-code:before:content-none prose-code:after:content-none prose-pre:bg-ink-950 prose-pre:border prose-pre:border-ink-700 prose-blockquote:border-accent-500/50 prose-hr:border-ink-700 prose-img:rounded-xl prose-th:text-ink-100;
+  @apply prose max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-accent-400 prose-a:no-underline hover:prose-a:underline prose-code:font-mono prose-code:text-accent-300 prose-code:before:content-none prose-code:after:content-none prose-pre:bg-ink-950 prose-pre:text-ink-100 prose-pre:border prose-pre:border-ink-700 prose-blockquote:border-accent-500/50 prose-hr:border-ink-700 prose-img:rounded-xl prose-th:text-ink-100;
 }
 .prose-wm pre code { @apply text-ink-200; }
 .prose-wm .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }

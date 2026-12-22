@@ -1,6 +1,6 @@
 # wmcphail.us
 
-Portfolio, résumé, and blog for Willow McPhail — software engineer & quantitative trader.
+Portfolio, résumé, and blog for Willow McPhail — AI engineer and builder.
 
 **Stack:** React 18 + TypeScript + Tailwind v4 (Vite) · Express + TypeScript · PostgreSQL (Drizzle ORM) · Resend (email) · Twilio (SMS) · Render.
 
@@ -12,7 +12,7 @@ render.yaml  Render blueprint (web service + Postgres)
 
 ## Features
 
-- **Resume-driven home page** — hero with live stats, research, experience timeline, skills, education. Content lives in `client/src/data/resume.ts`; the PDF is served at `/Willow-McPhail-Resume.pdf`.
+- **Resume-driven home page** — message-intake walkthrough, ElmOps case study, approach, background, and trading research as a side section. Most content lives in `client/src/data/resume.ts`. Two PDFs are served: `/Willow-McPhail-AI-Engineer.pdf` and `/Willow-McPhail-Full-Stack.pdf` (`/Willow-McPhail-Resume.pdf` is a copy of the first, for old links). Static files are cached for a year, so give a changed PDF a new filename.
 - **Contact me** — modal form (nav, hero, and footer CTA). Submissions are stored in Postgres and forwarded by **email (Resend)** and **SMS (Twilio)**. Rate-limited, honeypot-protected.
 - **Blog / writing** — Markdown with GitHub-flavored tables, LaTeX math (`$...$`, `$$...$$`), and syntax-highlighted code. Drafts vs. published.
 - **Admin** at `/admin` — password login, post list, split-pane editor with live preview.

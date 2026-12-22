@@ -35,7 +35,7 @@ export default function Post() {
   return (
     <article className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-20">
       <Link to="/blog" className="font-mono text-xs text-ink-400 hover:text-accent-400">← Writing</Link>
-      <h1 className="mt-4 text-4xl font-semibold tracking-tight text-ink-50 sm:text-5xl">{post.title}</h1>
+      <h1 className="mt-4 display text-4xl text-ink-50 sm:text-5xl">{post.title}</h1>
       <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs text-ink-400">
         <span>{formatDate(post.publishedAt ?? post.createdAt)}</span>
         {!post.published && <span className="rounded bg-danger-400/15 px-1.5 py-0.5 text-danger-400">draft</span>}

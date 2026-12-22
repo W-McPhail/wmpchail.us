@@ -2,21 +2,18 @@ import type { ReactNode } from "react";
 
 interface Props {
   id: string;
-  eyebrow: string;
   title: string;
-  intro?: string;
+  intro?: ReactNode;
   children: ReactNode;
-  className?: string;
 }
 
-export function Section({ id, eyebrow, title, intro, children, className = "" }: Props) {
+export function Section({ id, title, intro, children }: Props) {
   return (
-    <section id={id} className={`scroll-mt-24 py-16 sm:py-20 ${className}`}>
+    <section id={id} className="scroll-mt-16 border-t border-ink-700 py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <p className="eyebrow">{eyebrow}</p>
-        <h2 className="mt-2 text-3xl font-semibold tracking-tight text-ink-50 sm:text-4xl">{title}</h2>
-        {intro && <p className="mt-3 max-w-2xl text-ink-400">{intro}</p>}
-        <div className="mt-10">{children}</div>
+        <h2 className="display max-w-3xl text-3xl text-ink-50 sm:text-[2.75rem]">{title}</h2>
+        {intro && <div className="mt-4 max-w-[65ch] text-lg leading-relaxed text-ink-300">{intro}</div>}
+        <div className="mt-10 sm:mt-12">{children}</div>
       </div>
     </section>
   );

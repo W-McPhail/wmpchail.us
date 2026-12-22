@@ -8,15 +8,14 @@ export default function Blog() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    document.title = "Writing — Willow McPhail";
+    document.title = "Writing, Willow McPhail";
     api.posts.list().then(setPosts).catch((e) => setError(e.message));
   }, []);
 
   return (
     <div className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-20">
-      <p className="eyebrow">Writing</p>
-      <h1 className="mt-2 text-4xl font-semibold tracking-tight text-ink-50">Notes on markets and code.</h1>
-      <p className="mt-3 text-ink-400">Research write-ups, trading notes, and engineering.</p>
+      <h1 className="display text-4xl text-ink-50">Writing</h1>
+      <p className="mt-3 text-ink-400">Engineering, AI and trading notes.</p>
 
       <div className="mt-12 space-y-4">
         {error && <p className="text-danger-400">{error}</p>}

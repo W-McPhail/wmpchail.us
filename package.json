@@ -2,7 +2,7 @@
   "name": "wmcphail-us",
   "private": true,
   "version": "1.0.0",
-  "description": "Portfolio, resume and blog for Willow McPhail — software engineer & quantitative trader",
+  "description": "Portfolio, resume and blog for Willow McPhail — AI engineer and builder",
   "workspaces": [
     "client",
     "server"

@@ -59,7 +59,7 @@ export function ContactModal({ open, onClose }: Props) {
       aria-modal="true"
       aria-labelledby="contact-title"
     >
-      <div className="absolute inset-0 bg-ink-950/70 backdrop-blur-sm" onClick={onClose} />
+      <div className="absolute inset-0 bg-ink-50/50 backdrop-blur-sm" onClick={onClose} />
       <div className="card relative w-full max-w-lg rounded-b-none p-6 sm:rounded-2xl sm:p-8 animate-fade-up max-h-[92vh] overflow-y-auto">
         <button
           onClick={onClose}
@@ -76,7 +76,7 @@ export function ContactModal({ open, onClose }: Props) {
           Let's talk.
         </h2>
         <p className="mt-2 text-sm text-ink-400">
-          Recruiting, a role, or a research question. Messages land in my inbox and on my phone.
+          Tell me about a role, a project or a problem you’re working on.
         </p>
 
         {status === "sent" ? (
@@ -96,16 +96,16 @@ export function ContactModal({ open, onClose }: Props) {
               </div>
               <div>
                 <label className="label" htmlFor="c-email">Email</label>
-                <input id="c-email" name="email" type="email" required maxLength={200} className="input" placeholder="jane@firm.com" />
+                <input id="c-email" name="email" type="email" required maxLength={200} className="input" placeholder="jane@company.com" />
               </div>
             </div>
             <div>
               <label className="label" htmlFor="c-company">Company <span className="normal-case tracking-normal text-ink-500">(optional)</span></label>
-              <input id="c-company" name="company" maxLength={120} className="input" placeholder="Firm / fund / team" />
+              <input id="c-company" name="company" maxLength={120} className="input" placeholder="Company or team" />
             </div>
             <div>
               <label className="label" htmlFor="c-message">Message</label>
-              <textarea id="c-message" name="message" required minLength={10} maxLength={4000} rows={5} className="input resize-y" placeholder="What are you hiring for, and what would you like to discuss?" />
+              <textarea id="c-message" name="message" required minLength={10} maxLength={4000} rows={5} className="input resize-y" placeholder="What are you working on, and how could I help?" />
             </div>
             {/* Honeypot — hidden from humans, filled by bots. */}
             <div className="absolute -left-[9999px] top-0" aria-hidden="true">

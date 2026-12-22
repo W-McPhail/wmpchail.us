@@ -3,7 +3,7 @@ import { profile } from "../data/resume";
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-ink-800">
+    <footer className="border-t border-ink-700">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-10 text-sm text-ink-400 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <div>
           <p className="font-medium text-ink-200">{profile.name}</p>
@@ -14,7 +14,7 @@ export function Footer() {
           <a href={profile.phoneHref} className="hover:text-accent-400">{profile.phone}</a>
           <a href={profile.github} target="_blank" rel="noreferrer" className="hover:text-accent-400">GitHub</a>
           <Link to="/blog" className="hover:text-accent-400">Writing</Link>
-          <Link to="/admin" className="text-ink-600 hover:text-ink-400">Admin</Link>
+          <Link to="/admin" className="text-ink-500 hover:text-ink-300">Admin</Link>
         </div>
       </div>
     </footer>
