@@ -14,7 +14,7 @@ export function FuturesChart() {
     <figure className="card min-w-0 p-5 sm:p-7">
       <figcaption>
         <p className="eyebrow">Nasdaq-100 futures · Backtest</p>
-        <p className="mt-2 font-display text-2xl text-ink-50">Which signals held up in 2026?</p>
+        <p className="mt-2 font-display text-2xl font-medium tracking-tight text-ink-50">Which signals held up in 2026?</p>
         <p className="mt-1 text-sm text-ink-400">Annualized Sharpe ratio after modeled costs</p>
       </figcaption>
       <div className="mt-6 flex">
@@ -26,7 +26,7 @@ export function FuturesChart() {
         <div className="relative flex flex-1" role="group" aria-label="Select a year to compare strategies">
           <div aria-hidden className="absolute inset-x-0 h-48">
             {[0, 25, 50, 75, 100].map(top => (
-              <div key={top} style={{ top: top + "%" }} className={`absolute inset-x-0 border-t ${top === 75 ? "border-ink-400" : "border-ink-800"}`} />
+              <div key={top} style={{ top: top + "%" }} className={`absolute inset-x-0 border-t ${top === 75 ? "border-ink-400" : "border-ink-700"}`} />
             ))}
           </div>
           {strategies[0].years.map((_, i) => (
@@ -35,7 +35,7 @@ export function FuturesChart() {
               className="focus-ring relative flex-1 rounded-sm pb-1 text-ink-400 hover:bg-ink-800/50 aria-pressed:bg-accent-500/10 aria-pressed:text-accent-500">
               <span className="relative block h-48">
                 {strategies.map(({ label, years }, j) => (
-                  <span key={label} className={`absolute w-[28%] ${j ? "left-[53%] bg-ink-400" : "right-[53%] bg-accent-500"}`}
+                  <span key={label} className={`absolute w-[28%] rounded-[2px] ${j ? "left-[53%] bg-[#8292bb]" : "right-[53%] bg-accent-500"}`}
                     style={{ top: 75 - Math.max(0, years[i]) * 12.5 + "%", height: Math.abs(years[i]) * 12.5 + "%" }} />
                 ))}
               </span>
@@ -48,7 +48,7 @@ export function FuturesChart() {
         <p className="mb-2 text-sm text-ink-400">{2019 + selected}{selected === 7 && " through Nov 13"} · Select a year to compare</p>
         {strategies.map(({ label, years }, j) => (
           <div key={label} className="flex items-center gap-2 py-1 text-sm sm:text-base">
-            <span className={`size-3 ${j ? "bg-ink-400" : "bg-accent-500"}`} />
+            <span className={`size-3 ${j ? "bg-[#8292bb]" : "bg-accent-500"}`} />
             {label}
             <strong className="ml-auto font-mono font-medium">{years[selected].toFixed(2).replace("-", "−")}</strong>
           </div>

@@ -15,19 +15,19 @@ export default function Home() {
 
   return (
     <>
-      <section className="mx-auto grid max-w-6xl items-start gap-12 px-5 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-20 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-        <div className="lg:pt-6">
-          <h1 className="display text-[2.75rem] text-ink-50 sm:text-6xl lg:text-[4.25rem]">I research markets and build AI software.</h1>
-          <p className="mt-7 max-w-[56ch] text-lg leading-relaxed text-ink-200 sm:text-xl">
+      <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-20 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+        <div>
+          <h1 className="display text-[clamp(2.4rem,10vw,4rem)] text-ink-50 lg:text-[clamp(3.5rem,5.5vw,4rem)]">I research markets and build <span className="text-accent-500">AI software.</span></h1>
+          <p className="mt-7 max-w-[56ch] text-base leading-relaxed text-ink-200 sm:text-lg">
             I’m Willow McPhail. I test trading signals in Nasdaq-100 futures and crypto markets. I also founded ElmOps, where I build AI tools for home services businesses.
           </p>
-          <p className="mt-4 text-lg leading-relaxed text-ink-300">
+          <p className="mt-4 leading-relaxed text-ink-400">
             Based in New York and open to quantitative research, AI engineering and forward deployed engineering roles.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a href="#research" className="btn-primary">Explore research</a>
-            <a href="#work" className="btn-ghost">See ElmOps</a>
-            <a href={profile.github} className="link px-2">GitHub</a>
+          <div className="mt-8 flex flex-wrap items-center gap-2 sm:gap-3">
+            <a href="#research" className="btn-primary max-sm:!px-3"><span className="sm:hidden">Research</span><span className="hidden sm:inline">Explore research</span></a>
+            <a href="#work" className="btn-ghost max-sm:!px-3">ElmOps</a>
+            <a href={profile.github} className="focus-ring px-1 sm:px-2 text-sm font-medium text-ink-200 hover:text-accent-400">GitHub ↗</a>
           </div>
         </div>
         <FuturesChart />

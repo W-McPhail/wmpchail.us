@@ -32,9 +32,9 @@ export function Nav() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-        <Link to="/" className="focus-ring rounded-sm font-display text-lg font-bold tracking-tight text-ink-50">{profile.name}</Link>
+        <Link to="/" className="focus-ring rounded-sm inline-flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight text-ink-50"><img src="/icon.svg" alt="" width="26" height="26" />{profile.name}</Link>
 
-        <nav className="hidden items-center gap-7 md:flex">
+        <nav className="hidden items-center gap-7 text-sm md:flex">
           {sections.map((s) => (
             <a key={s.to} href={s.to} className="focus-ring rounded-sm text-ink-300 transition hover:text-ink-50">
               {s.label}

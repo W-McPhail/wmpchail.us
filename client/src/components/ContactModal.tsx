@@ -59,7 +59,7 @@ export function ContactModal({ open, onClose }: Props) {
       aria-modal="true"
       aria-labelledby="contact-title"
     >
-      <div className="absolute inset-0 bg-ink-50/50 backdrop-blur-sm" onClick={onClose} />
+      <div className="absolute inset-0 bg-ink-950/75 backdrop-blur-sm" onClick={onClose} />
       <div className="card relative w-full max-w-lg rounded-b-none p-6 sm:rounded-2xl sm:p-8 animate-fade-up max-h-[92vh] overflow-y-auto">
         <button
           onClick={onClose}

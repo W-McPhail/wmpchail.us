@@ -1,37 +1,38 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 @import "katex/dist/katex.min.css";
-@import "highlight.js/styles/github.css";
+@import "highlight.js/styles/github-dark.css";
 
-/* Cool paper, ink text, one cobalt accent. Yellow marks quoted source text, as in ElmOps.
-   The ink scale runs light to dark as numbers fall: 950 is white, 900 the page, 50 the strongest text. */
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
 @theme {
-  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Bricolage Grotesque", "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: "Geist Variable", system-ui, sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
 
-  --color-ink-950: #ffffff;
-  --color-ink-900: #f3f6f8;
-  --color-ink-850: #ffffff;
-  --color-ink-800: #e6ecf0;
-  --color-ink-700: #d0d9e0;
-  --color-ink-600: #aebbc7;
-  --color-ink-500: #5f6d7d;
-  --color-ink-400: #546272;
-  --color-ink-300: #405062;
-  --color-ink-200: #2b3847;
-  --color-ink-100: #1b2632;
-  --color-ink-50: #0e1721;
+  --color-ink-950: #050709;
+  --color-ink-900: #090c10;
+  --color-ink-850: #11161c;
+  --color-ink-800: #1a212a;
+  --color-ink-700: #29323d;
+  --color-ink-600: #414e5f;
+  --color-ink-500: #8c99aa;
+  --color-ink-400: #a0aec0;
+  --color-ink-300: #b3bfcc;
+  --color-ink-200: #cdd6e1;
+  --color-ink-100: #e3e9f1;
+  --color-ink-50: #f7f9fc;
 
-  --color-accent-300: #17359c;
-  --color-accent-400: #1f45c9;
-  --color-accent-500: #1f45c9;
-  --color-accent-600: #17359c;
+  --color-accent-300: #a2f4de;
+  --color-accent-400: #7eead0;
+  --color-accent-500: #6fe6c5;
+  --color-accent-600: #93f2d8;
 
-  --color-mark-300: #ffe27a;
-  --color-mark-200: #bfe3f5;
-  --color-ok-400: #14734a;
-  --color-danger-400: #b3261e;
+  --color-mark-300: #64501a;
+  --color-mark-200: #234e6c;
+  --color-ok-400: #79ebad;
+  --color-danger-400: #ff958c;
 
   --animate-fade-up: fade-up 0.3s ease-out both;
   @keyframes fade-up {
@@ -40,34 +41,34 @@
   }
 }
 
-html { color-scheme: light; }
+html { color-scheme: dark; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
 
-body { @apply bg-ink-900 text-ink-200 font-sans antialiased; }
+body { @apply bg-ink-900 text-ink-200 font-sans antialiased; letter-spacing: -0.012em; }
 button { cursor: pointer; }
 h1, h2, h3 { text-wrap: balance; }
 ::selection { background: var(--color-mark-300); color: var(--color-ink-50); }
 
-.display { @apply font-display font-bold; line-height: 1.04; letter-spacing: -0.03em; }
+.display { @apply font-display; font-weight: 560; line-height: 1.05; letter-spacing: -0.055em; }
 @utility focus-ring { @apply focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500; }
 .link { @apply focus-ring rounded-sm font-medium text-accent-400 underline decoration-1 underline-offset-4 hover:decoration-2; }
 
-.card { @apply rounded-xl border border-ink-700 bg-ink-850; }
+.card { @apply rounded-2xl border border-ink-700 bg-ink-850; box-shadow: inset 0 1px 0 #ffffff06, 0 18px 55px #0003; }
 .card-hover { @apply transition-colors hover:border-accent-500; }
 
-.btn-primary { @apply focus-ring inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 font-medium transition-colors disabled:opacity-60 disabled:cursor-not-allowed bg-accent-500 text-ink-950 hover:bg-accent-600; }
-.btn-ghost { @apply focus-ring inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 font-medium transition-colors disabled:opacity-60 disabled:cursor-not-allowed border border-ink-600 text-ink-100 hover:border-ink-400 hover:bg-ink-800; }
-.btn-onaccent { @apply inline-flex items-center justify-center rounded-lg px-5 py-3 font-medium transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-950; }
+.btn-primary { @apply focus-ring inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition-colors disabled:opacity-60 disabled:cursor-not-allowed bg-accent-500 text-ink-950 hover:bg-accent-600; }
+.btn-ghost { @apply focus-ring inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition-colors disabled:opacity-60 disabled:cursor-not-allowed border border-ink-600 text-ink-100 hover:border-ink-400 hover:bg-ink-800; }
+.btn-onaccent { @apply inline-flex items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-950; }
 
 
 .input { @apply w-full rounded-lg border border-ink-600 bg-ink-900/80 px-3.5 py-2.5 text-sm text-ink-100 placeholder:text-ink-500 outline-none transition focus:border-accent-500/70 focus:ring-2 focus:ring-accent-500/20; }
 .label { @apply mb-1.5 block text-xs font-medium uppercase tracking-wider text-ink-400; }
 
-.eyebrow { @apply text-sm font-medium text-accent-400; }
+.eyebrow { @apply font-mono text-xs font-medium uppercase tracking-widest text-accent-400; }
 
 .prose-wm {
-  @apply prose max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-accent-400 prose-a:no-underline hover:prose-a:underline prose-code:font-mono prose-code:text-accent-300 prose-code:before:content-none prose-code:after:content-none prose-pre:bg-ink-950 prose-pre:text-ink-100 prose-pre:border prose-pre:border-ink-700 prose-blockquote:border-accent-500/50 prose-hr:border-ink-700 prose-img:rounded-xl prose-th:text-ink-100;
+  @apply prose prose-invert max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-accent-400 prose-a:no-underline hover:prose-a:underline prose-code:font-mono prose-code:text-accent-300 prose-code:before:content-none prose-code:after:content-none prose-pre:bg-ink-950 prose-pre:text-ink-100 prose-pre:border prose-pre:border-ink-700 prose-blockquote:border-accent-500/50 prose-hr:border-ink-700 prose-img:rounded-xl prose-th:text-ink-100;
 }
 .prose-wm pre code { @apply text-ink-200; }
 .prose-wm .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
