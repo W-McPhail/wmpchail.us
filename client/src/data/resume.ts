@@ -75,7 +75,7 @@ export const roles = [
     role: "B.A. Computer Science",
     org: "Hunter College (CUNY)",
     period: "2019 – 2024",
-    body: "GPA 3.5/4.0",
+    body: "Minor in Mathematics.",
   },
 ];
 
