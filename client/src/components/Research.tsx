@@ -35,7 +35,7 @@ export function FuturesChart() {
               className="focus-ring relative flex-1 rounded-sm pb-1 text-ink-400 hover:bg-ink-800/50 aria-pressed:bg-accent-500/10 aria-pressed:text-accent-500">
               <span className="relative block h-48">
                 {strategies.map(({ label, years }, j) => (
-                  <span key={label} className={`absolute w-[28%] rounded-[2px] ${j ? "left-[53%] bg-[#8292bb]" : "right-[53%] bg-accent-500"}`}
+                  <span key={label} className={`absolute w-[28%] rounded-[2px] ${j ? "left-[53%] bg-[#7888ae]" : "right-[53%] bg-accent-500"}`}
                     style={{ top: 75 - Math.max(0, years[i]) * 12.5 + "%", height: Math.abs(years[i]) * 12.5 + "%" }} />
                 ))}
               </span>
@@ -48,7 +48,7 @@ export function FuturesChart() {
         <p className="mb-2 text-sm text-ink-400">{2019 + selected}{selected === 7 && " through Nov 13"} · Select a year to compare</p>
         {strategies.map(({ label, years }, j) => (
           <div key={label} className="flex items-center gap-2 py-1 text-sm sm:text-base">
-            <span className={`size-3 ${j ? "bg-[#8292bb]" : "bg-accent-500"}`} />
+            <span className={`size-3 ${j ? "bg-[#7888ae]" : "bg-accent-500"}`} />
             {label}
             <strong className="ml-auto font-mono font-medium">{years[selected].toFixed(2).replace("-", "−")}</strong>
           </div>

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 @import "katex/dist/katex.min.css";
-@import "highlight.js/styles/github-dark.css";
+@import "highlight.js/styles/github.css";
 
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/geist-mono";
@@ -11,28 +11,28 @@
   --font-display: var(--font-sans);
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
 
-  --color-ink-950: #050709;
-  --color-ink-900: #090c10;
-  --color-ink-850: #11161c;
-  --color-ink-800: #1a212a;
-  --color-ink-700: #29323d;
-  --color-ink-600: #414e5f;
-  --color-ink-500: #8c99aa;
-  --color-ink-400: #a0aec0;
-  --color-ink-300: #b3bfcc;
-  --color-ink-200: #cdd6e1;
-  --color-ink-100: #e3e9f1;
-  --color-ink-50: #f7f9fc;
+  --color-ink-950: #ffffff;
+  --color-ink-900: #f7f9fa;
+  --color-ink-850: #ffffff;
+  --color-ink-800: #e9eff1;
+  --color-ink-700: #d9e2e5;
+  --color-ink-600: #aebdc5;
+  --color-ink-500: #62707c;
+  --color-ink-400: #526271;
+  --color-ink-300: #415260;
+  --color-ink-200: #2e3d48;
+  --color-ink-100: #1e2c36;
+  --color-ink-50: #101c25;
 
-  --color-accent-300: #a2f4de;
-  --color-accent-400: #7eead0;
-  --color-accent-500: #6fe6c5;
-  --color-accent-600: #93f2d8;
+  --color-accent-300: #065649;
+  --color-accent-400: #006b5a;
+  --color-accent-500: #007561;
+  --color-accent-600: #005d4e;
 
-  --color-mark-300: #64501a;
-  --color-mark-200: #234e6c;
-  --color-ok-400: #79ebad;
-  --color-danger-400: #ff958c;
+  --color-mark-300: #ffeb9f;
+  --color-mark-200: #cce9fa;
+  --color-ok-400: #126743;
+  --color-danger-400: #b52b38;
 
   --animate-fade-up: fade-up 0.3s ease-out both;
   @keyframes fade-up {
@@ -41,7 +41,7 @@
   }
 }
 
-html { color-scheme: dark; }
+html { color-scheme: light; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
 
@@ -54,7 +54,7 @@ h1, h2, h3 { text-wrap: balance; }
 @utility focus-ring { @apply focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500; }
 .link { @apply focus-ring rounded-sm font-medium text-accent-400 underline decoration-1 underline-offset-4 hover:decoration-2; }
 
-.card { @apply rounded-2xl border border-ink-700 bg-ink-850; box-shadow: inset 0 1px 0 #ffffff06, 0 18px 55px #0003; }
+.card { @apply rounded-2xl border border-ink-700 bg-ink-850; box-shadow: 0 2px 4px #102a3705, 0 16px 48px #102a370a; }
 .card-hover { @apply transition-colors hover:border-accent-500; }
 
 .btn-primary { @apply focus-ring inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition-colors disabled:opacity-60 disabled:cursor-not-allowed bg-accent-500 text-ink-950 hover:bg-accent-600; }
@@ -68,7 +68,7 @@ h1, h2, h3 { text-wrap: balance; }
 .eyebrow { @apply font-mono text-xs font-medium uppercase tracking-widest text-accent-400; }
 
 .prose-wm {
-  @apply prose prose-invert max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-accent-400 prose-a:no-underline hover:prose-a:underline prose-code:font-mono prose-code:text-accent-300 prose-code:before:content-none prose-code:after:content-none prose-pre:bg-ink-950 prose-pre:text-ink-100 prose-pre:border prose-pre:border-ink-700 prose-blockquote:border-accent-500/50 prose-hr:border-ink-700 prose-img:rounded-xl prose-th:text-ink-100;
+  @apply prose max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-accent-400 prose-a:no-underline hover:prose-a:underline prose-code:font-mono prose-code:text-accent-300 prose-code:before:content-none prose-code:after:content-none prose-pre:bg-ink-950 prose-pre:text-ink-100 prose-pre:border prose-pre:border-ink-700 prose-blockquote:border-accent-500/50 prose-hr:border-ink-700 prose-img:rounded-xl prose-th:text-ink-100;
 }
 .prose-wm pre code { @apply text-ink-200; }
 .prose-wm .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
