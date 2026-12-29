@@ -84,7 +84,7 @@ export const skills = [
   { group: "Languages", items: "TypeScript, Python, SQL; familiar with Java, C++" },
   { group: "Web", items: "React, Node.js, Express, Prisma, Tailwind CSS, REST APIs, WebSockets" },
   { group: "Infrastructure", items: "PostgreSQL, Render, GitHub Actions, Docker, Cloudflare R2, Vitest" },
-  { group: "Integrations", items: "Stripe, Twilio" },
+  { group: "Integrations", items: "ElevenLabs, Stripe, Twilio" },
   { group: "Data and evaluation", items: "pandas, NumPy, SciPy, statsmodels, Jupyter, walk-forward validation" },
   { group: "Spoken", items: "English, Spanish" },
 ];

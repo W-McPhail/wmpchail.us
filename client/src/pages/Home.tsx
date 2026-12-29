@@ -96,6 +96,12 @@ export default function Home() {
           </div>
         </div>
 
+        <h3 className="mt-16 text-2xl font-semibold tracking-tight text-ink-50">When the provider can’t pick up</h3>
+        <p className="mt-4 max-w-[65ch] leading-relaxed text-ink-200">
+          Calls to the business ring the provider’s cell first. If they don’t answer, ElevenLabs picks up and transcribes
+          the call, and Claude works out whether there’s a job to schedule.
+        </p>
+
         <h3 className="mt-16 text-2xl font-semibold tracking-tight text-ink-50">The platform underneath</h3>
         <p className="mt-3 text-ink-300">TypeScript, React, Node.js and PostgreSQL.</p>
         <dl className="mt-6 grid gap-x-14 sm:grid-cols-2">
