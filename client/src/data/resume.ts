@@ -91,16 +91,16 @@ export const skills = [
 
 export const research = [
   {
-    head: "185 of 190 pairs looked significant",
-    body: "I tested 190 crypto pairs for cointegration and nearly all passed at p < 0.05. That was too good to be true, so I added validation checks to screen out spurious results.",
+    head: "Only 8 of 190 pairs passed",
+    body: "I tested 190 crypto pairs for cointegration at p < 0.05. About 9.5 would pass by chance alone, so there was no real evidence of a relationship to trade.",
   },
   {
-    head: "Sharpe 1.6 in sample, −0.14 on unseen data",
-    body: "I traced the drop to selection bias and changing market conditions, after testing 30+ strategies with walk-forward validation.",
+    head: "Sharpe 0.69 in sample, −0.39 walk-forward",
+    body: "I traced the drop to one strong early period and signals picked with hindsight. The strategy also lost money on later held-out data.",
   },
   {
     head: "Tools for scoring and live data",
-    body: "Python tools that score 20 signals and compare six allocation methods after costs, plus an async WebSocket client for live Nasdaq-100 futures data.",
+    body: "Python tools that score 19 crypto signals and compare eight portfolio methods after costs, plus an async WebSocket client for live Nasdaq-100 futures data.",
   },
 ];
 
