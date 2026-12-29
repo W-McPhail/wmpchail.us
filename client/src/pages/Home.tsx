@@ -1,45 +1,43 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect } from "react";
+import { FuturesChart, Research } from "../components/Research";
 import documentShot from "../assets/elmops-document.webp";
 import { useContact } from "../components/ContactContext";
 import { IntakeTrace } from "../components/IntakeTrace";
 import { Section } from "../components/Section";
-import { api, formatDate, type PostSummary } from "../lib/api";
-import { approach, elmops, interests, profile, research, resumes, roles, skills } from "../data/resume";
+import { approach, elmops, interests, profile, resumes, roles, skills } from "../data/resume";
 
 export default function Home() {
   const { open } = useContact();
-  const [posts, setPosts] = useState<PostSummary[]>([]);
 
   useEffect(() => {
     document.title = `${profile.name}, ${profile.title}`;
-    api.posts.list().then((p) => setPosts(p.slice(0, 3))).catch(() => {});
   }, []);
 
   return (
     <>
       <section className="mx-auto grid max-w-6xl items-start gap-12 px-5 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-20 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <div className="lg:pt-6">
-          <h1 className="display text-[2.75rem] text-ink-50 sm:text-6xl lg:text-[4.25rem]">I put AI to work inside real businesses.</h1>
-          <p className="mt-7 max-w-[56ch] text-lg leading-relaxed text-ink-200 sm:text-xl sm:leading-relaxed">
-            I’m Willow McPhail, an AI engineer and builder in New York. I work directly with the people who’ll use the
-            software, then design it, ship it, and keep it running.
+          <h1 className="display text-[2.75rem] text-ink-50 sm:text-6xl lg:text-[4.25rem]">I research markets and build AI software.</h1>
+          <p className="mt-7 max-w-[56ch] text-lg leading-relaxed text-ink-200 sm:text-xl">
+            I’m Willow McPhail. I test trading signals in Nasdaq-100 futures and crypto markets. I also founded ElmOps, where I build AI tools for home services businesses.
           </p>
-          <p className="mt-4 max-w-[56ch] text-pretty text-lg leading-relaxed text-ink-300">
-            I’m looking for AI engineering and forward deployed engineering roles.
+          <p className="mt-4 text-lg leading-relaxed text-ink-300">
+            Based in New York and open to quantitative research, AI engineering and forward deployed engineering roles.
           </p>
-          <div className="mt-9 flex flex-wrap items-center gap-3">
-            <button onClick={open} className="btn-primary">Contact me</button>
-            <a href={resumes.ai} target="_blank" rel="noreferrer" className="btn-ghost">Résumé (PDF)</a>
-            <a href={profile.github} target="_blank" rel="noreferrer" className="btn-ghost">GitHub</a>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a href="#research" className="btn-primary">Explore research</a>
+            <a href="#work" className="btn-ghost">See ElmOps</a>
+            <a href={profile.github} className="link px-2">GitHub</a>
           </div>
         </div>
-        <IntakeTrace />
+        <FuturesChart />
       </section>
+
+      <Research />
 
       <Section
         id="work"
-        title="ElmOps: booking software that reads the messages and the paperwork"
+        title="AI engineering at ElmOps"
         intro={
           <p>
             I founded, built and launched ElmOps, a platform for home services businesses. Its design partner,{" "}
@@ -58,6 +56,21 @@ export default function Home() {
             ))}
           </dl>
           <a href={elmops.demo} target="_blank" rel="noreferrer" className="btn-primary">Try the live demo</a>
+        </div>
+
+        <div className="mt-14 grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+          <div>
+            <h3 className="text-2xl font-semibold tracking-tight text-ink-50">From three texts to two job requests</h3>
+            <p className="mt-4 leading-relaxed text-ink-200">
+              Claude reads a conversation and links each request to the customer’s words. My code checks the proposed jobs against the services the business offers. The provider decides what to book.
+            </p>
+            <h3 className="mt-8 text-2xl font-semibold tracking-tight text-ink-50">When the provider can’t pick up</h3>
+            <p className="mt-4 max-w-[65ch] leading-relaxed text-ink-200">
+              Calls to the business ring the provider’s cell first. If they don’t answer, ElevenLabs picks up and transcribes
+              the call, and Claude works out whether there’s a job to schedule.
+            </p>
+          </div>
+          <IntakeTrace />
         </div>
 
         <div className="mt-14 grid items-start gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
@@ -95,12 +108,6 @@ export default function Home() {
             </p>
           </div>
         </div>
-
-        <h3 className="mt-16 text-2xl font-semibold tracking-tight text-ink-50">When the provider can’t pick up</h3>
-        <p className="mt-4 max-w-[65ch] leading-relaxed text-ink-200">
-          Calls to the business ring the provider’s cell first. If they don’t answer, ElevenLabs picks up and transcribes
-          the call, and Claude works out whether there’s a job to schedule.
-        </p>
 
         <h3 className="mt-16 text-2xl font-semibold tracking-tight text-ink-50">The platform underneath</h3>
         <p className="mt-3 text-ink-300">TypeScript, React, Node.js and PostgreSQL.</p>
@@ -148,48 +155,18 @@ export default function Home() {
             ))}
           </dl>
         </div>
+        <p className="mt-8 text-ink-300">Outside work I enjoy {interests}.</p>
       </Section>
 
-      <section id="side" className="scroll-mt-16 border-t border-ink-700 bg-ink-800/60 py-14 sm:py-16">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <h2 className="text-2xl font-semibold tracking-tight text-ink-50">On the side: trading research</h2>
-          <p className="mt-3 max-w-[65ch] leading-relaxed text-ink-300">
-            I research and trade Nasdaq-100 and crypto futures in my own time. It’s where I learned to test on held-out
-            data and to find out why a good-looking result fails.
-          </p>
-          <div className="mt-8 grid gap-8 md:grid-cols-3">
-            {research.map((r) => (
-              <div key={r.head}>
-                <h3 className="font-semibold text-ink-50">{r.head}</h3>
-                <p className="mt-1.5 text-[15px] leading-relaxed text-ink-300">{r.body}</p>
-              </div>
-            ))}
-          </div>
-          {posts.length > 0 && (
-            <div className="mt-10">
-              <h3 className="font-semibold text-ink-50">Recent notes</h3>
-              <ul className="mt-2 space-y-1.5">
-                {posts.map((p) => (
-                  <li key={p.id} className="flex flex-wrap gap-x-3">
-                    <Link to={`/blog/${p.slug}`} className="link">{p.title}</Link>
-                    <span className="text-ink-400">{formatDate(p.publishedAt)}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          <p className="mt-10 text-ink-300">Away from the screen: {interests}.</p>
-        </div>
-      </section>
-
-      <section className="bg-accent-500 text-ink-950">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-5 py-14 sm:px-8 sm:py-20 lg:flex-row lg:items-center">
+      <section id="resumes" className="scroll-mt-16 bg-accent-500 text-ink-950">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-5 py-14 sm:px-8 sm:py-20 xl:flex-row xl:items-center">
           <div>
-            <h2 className="display text-3xl sm:text-[2.75rem]">Have a problem AI should be solving?</h2>
+            <h2 className="display text-3xl sm:text-[2.75rem]">Résumés and contact</h2>
             <p className="mt-3 max-w-[56ch] text-lg text-ink-950/90">Tell me about the role or the problem. I’ll reply by email.</p>
           </div>
-          <div className="flex shrink-0 flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3">
             <button onClick={open} className="btn-onaccent bg-ink-950 text-accent-500 hover:bg-ink-800">Contact me</button>
+            <a href={resumes.quant} target="_blank" rel="noreferrer" className="btn-onaccent border border-ink-950/60 hover:border-ink-950">Quant résumé</a>
             <a href={resumes.ai} target="_blank" rel="noreferrer" className="btn-onaccent border border-ink-950/60 hover:border-ink-950">AI résumé</a>
             <a href={resumes.fullStack} target="_blank" rel="noreferrer" className="btn-onaccent border border-ink-950/60 hover:border-ink-950">Full-stack résumé</a>
           </div>

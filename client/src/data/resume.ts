@@ -1,6 +1,6 @@
 export const profile = {
   name: "Willow McPhail",
-  title: "AI Engineer & Builder",
+  title: "Quantitative Researcher & AI Engineer",
   location: "New York, NY",
   email: "mcphailwillow@gmail.com",
   phone: "914-806-1544",
@@ -10,6 +10,7 @@ export const profile = {
 };
 
 export const resumes = {
+  quant: "/Willow-McPhail-Quant-Researcher.pdf",
   ai: "/Willow-McPhail-AI-Engineer.pdf",
   fullStack: "/Willow-McPhail-Full-Stack.pdf",
 };
@@ -69,7 +70,7 @@ export const roles = [
     role: "Quantitative Researcher & Futures Trader",
     org: "Self-directed",
     period: "May 2024 – Present",
-    body: "Independent research in Python, alongside my engineering work.",
+    body: "I trade Nasdaq-100 futures and research intraday signals in Python. I built a WebSocket client to turn live trades into price bars and track cumulative volume delta.",
   },
   {
     role: "B.A. Computer Science",
@@ -80,28 +81,14 @@ export const roles = [
 ];
 
 export const skills = [
+  { group: "Research", items: "Backtesting, transaction cost modeling, walk-forward validation, bootstrap resampling" },
   { group: "AI", items: "Claude API, structured outputs, prompt design, prompt caching, output validation" },
   { group: "Languages", items: "TypeScript, Python, SQL; familiar with Java, C++" },
   { group: "Web", items: "React, Node.js, Express, Prisma, Tailwind CSS, REST APIs, WebSockets" },
   { group: "Infrastructure", items: "PostgreSQL, Render, GitHub Actions, Docker, Cloudflare R2, Vitest" },
   { group: "Integrations", items: "ElevenLabs, Stripe, Twilio" },
-  { group: "Data and evaluation", items: "pandas, NumPy, SciPy, statsmodels, Jupyter, walk-forward validation" },
+  { group: "Data and evaluation", items: "pandas, NumPy, SciPy, statsmodels, Jupyter" },
   { group: "Spoken", items: "English, Spanish" },
-];
-
-export const research = [
-  {
-    head: "Only 8 of 190 pairs passed",
-    body: "I tested 190 crypto pairs for cointegration at p < 0.05. About 9.5 would pass by chance alone, so there was no real evidence of a relationship to trade.",
-  },
-  {
-    head: "Sharpe 0.69 in sample, −0.39 walk-forward",
-    body: "I traced the drop to one strong early period and signals picked with hindsight. The strategy also lost money on later held-out data.",
-  },
-  {
-    head: "Tools for scoring and live data",
-    body: "Python tools that score 19 crypto signals and compare eight portfolio methods after costs, plus an async WebSocket client for live Nasdaq-100 futures data.",
-  },
 ];
 
 export const interests = "chess, poker, squash and skiing";

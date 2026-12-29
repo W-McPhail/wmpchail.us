@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useContact } from "./ContactContext";
-import { profile, resumes } from "../data/resume";
+import { profile } from "../data/resume";
 
 const sections = [
+  { to: "/#research", label: "Research" },
   { to: "/#work", label: "ElmOps" },
-  { to: "/#approach", label: "How I work" },
   { to: "/#background", label: "Background" },
+  { to: "/#resumes", label: "Résumés" },
 ];
 
 export function Nav() {
@@ -39,9 +40,6 @@ export function Nav() {
               {s.label}
             </a>
           ))}
-          <a href={resumes.ai} target="_blank" rel="noreferrer" className="focus-ring rounded-sm text-ink-300 transition hover:text-ink-50">
-            Résumé
-          </a>
           <button onClick={open} className="btn-primary !py-2">
             Contact me
           </button>
@@ -67,7 +65,6 @@ export function Nav() {
                 {s.label}
               </a>
             ))}
-            <a href={resumes.ai} target="_blank" rel="noreferrer" className="rounded-md px-2 py-2.5 text-ink-200 hover:bg-ink-800">Résumé</a>
             <button onClick={() => { setMenu(false); open(); }} className="btn-primary mt-2 w-full">
               Contact me
             </button>
